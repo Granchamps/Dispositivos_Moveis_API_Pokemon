@@ -1,0 +1,4 @@
+import {escapeHtml} from '../util/dados.js';
+export const carregando=()=>`<section class="state" role="status"><span class="state-icon" aria-hidden="true">⏳</span><h2>Buscando na PokéAPI...</h2><p>Consultando as informações de tipos e Pokémon.</p></section>`;
+export const estadoVazio=(titulo='Nenhum resultado',texto='Experimente outra pesquisa.')=>`<section class="state"><span class="state-icon">🔎</span><h2>${escapeHtml(titulo)}</h2><p>${escapeHtml(texto)}</p><a class="btn btn-primary" href="#/">Nova busca</a></section>`;
+export const estadoErro=(erro,tentar)=>`<section class="state" role="alert"><span class="state-icon">${erro.tipo==='offline'?'📴':'⚠️'}</span><h2>${erro.tipo==='offline'?'Sem internet':'Não foi possível carregar'}</h2><p>${escapeHtml(erro.message)}</p><button id="tentar-novamente" class="btn btn-primary">Tentar de novo</button></section>`;
